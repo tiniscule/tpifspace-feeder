@@ -55,7 +55,7 @@ if [[ "$NOSPACENAME" != 0 ]]; then
     whiptail --backtitle "$BACKTITLETEXT" --title "$BACKTITLETEXT" \
         --msgbox "For MLAT the precise location of your antenna is required.\
         \n\nA small error of 15m/45ft will cause issues with MLAT!\
-        \n\nTo get your location, use any online map service or this website: https://www.mapcoordinates.net/en" 12 78 || abort
+        \n\nTo get your location, use any online map service or this website: https://www.freemaptools.com/elevation-finder.htm" 12 78 || abort
 else
     whiptail --backtitle "$BACKTITLETEXT" --title "$BACKTITLETEXT" \
         --msgbox "MLAT DISABLED!.\
@@ -129,9 +129,9 @@ ALTITUDE="$RECEIVERALTITUDE"
 UAT_INPUT="127.0.0.1:30978"
 
 RESULTS="--results beast,connect,127.0.0.1:30104"
-RESULTS2="--results basestation,listen,31420"
-RESULTS3="--results beast,listen,31422"
-RESULTS4="--results beast,connect,127.0.0.1:31421"
+RESULTS2="--results basestation,listen,30176"
+RESULTS3="--results beast,listen,30177"
+RESULTS4="--results beast,connect,127.0.0.1:30178"
 # add --privacy between the quotes below to disable having the feed name shown on the mlat map
 # (position is never shown accurately no matter the settings)
 PRIVACY=""
@@ -139,6 +139,6 @@ INPUT_TYPE="$INPUT_TYPE"
 
 MLATSERVER="ingest.tpif.space:31090"
 TARGET="--net-connector ingest.tpif.space,30004,beast_reduce_plus_out"
-NET_OPTIONS="--net-heartbeat 60 --net-ro-size 1280 --net-ro-interval=0.05 --net-ro-interval-beast-reduce=0.12 --net-ro-port 0 --net-sbs-port 0 --net-bi-port 31421 --net-bo-port 0 --net-ri-port 0 --write-json-every 1"
+NET_OPTIONS="--net-heartbeat 60 --net-ro-size 1280 --net-ro-interval=0.05 --net-ro-interval-beast-reduce=0.12 --net-ro-port 0 --net-sbs-port 0 --net-bi-port 30178 --net-bo-port 0 --net-ri-port 0 --write-json-every 1"
 JSON_OPTIONS="--max-range 450 --json-location-accuracy 2 --range-outline-hours 24"
 EOF
